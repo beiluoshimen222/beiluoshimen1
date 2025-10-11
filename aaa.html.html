@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>家常菜谱</title>
+  <style>
+    body {
+      font-family: "Microsoft YaHei", sans-serif;
+      background-color: #fdf6e3;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #e67e22;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+    .recipe {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 300px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .recipe:hover {
+      transform: scale(1.03);
+    }
+    .recipe img {
+      width: 100%;
+      border-radius: 10px 10px 0 0;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+    }
+    .modal-content {
+      background-color: white;
+      margin: 10% auto;
+      padding: 20px;
+      width: 80%;
+      max-width: 600px;
+      border-radius: 10px;
+      position: relative;
+    }
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍳 家常菜谱</h1>
+    <p>简单、好吃、人人会做！</p>
+  </header>
+
+  <main>
+    <div class="recipe" onclick="showRecipe('西红柿炒蛋')">
+      <h2>🍅 西红柿炒蛋</h2>
+      <img src="https://via.placeholder.com/300x200?text=西红柿炒蛋" alt="西红柿炒蛋">
+    </div>
+    <div class="recipe" onclick="showRecipe('红烧肉')">
+      <h2>🍖 红烧肉</h2>
+      <img src="https://via.placeholder.com/300x200?text=红烧肉" alt="红烧肉">
+    </div>
+    <div class="recipe" onclick="showRecipe('清炒时蔬')">
+      <h2>🥦 清炒时蔬</h2>
+      <img src="https://via.placeholder.com/300x200?text=清炒时蔬" alt="清炒时蔬">
+    </div>
+  </main>
+
+  <div id="modal" class="modal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modal-title">菜谱详情</h2>
+      <p id="modal-text">加载中...</p>
+    </div>
+  </div>
+
+  <script>
+    const recipes = {
+      "西红柿炒蛋": "1. 鸡蛋打散，加少许盐；\n2. 西红柿切块；\n3. 热锅加油，先炒鸡蛋至半熟盛出；\n4. 再炒西红柿，出汁后加入鸡蛋翻炒；\n5. 加盐、糖调味即可。",
+      "红烧肉": "1. 五花肉切块焯水；\n2. 热锅炒糖色；\n3. 加入肉块翻炒上色；\n4. 加生抽、老抽、料酒、八角、姜片和水；\n5. 小火炖40分钟至软烂。",
+      "清炒时蔬": "1. 青菜洗净；\n2. 热锅冷油，爆香蒜末；\n3. 放入青菜大火快炒；\n4. 加盐调味，炒至断生即可。"
+    };
+
+    function showRecipe(name) {
+      document.getElementById("modal-title").innerText = name;
+      document.getElementById("modal-text").innerText = recipes[name];
+      document.getElementById("modal").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+  </script>
+</body>
+</html>
