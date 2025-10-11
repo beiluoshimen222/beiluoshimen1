@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>甜点小屋</title>
+  <style>
+    :root {
+      --bg-light: #fff9f0;
+      --text-light: #333;
+      --card-light: #ffffff;
+      --header-light: #ff9ff3;
+
+      --bg-dark: #2d2d2d;
+      --text-dark: #f0f0f0;
+      --card-dark: #444;
+      --header-dark: #ba55d3;
+    }
+
+    body.light-mode {
+      background-color: var(--bg-light);
+      color: var(--text-light);
+    }
+
+    body.dark-mode {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    body {
+      font-family: "Microsoft YaHei", sans-serif;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .light-mode header {
+      background-color: var(--header-light);
+      color: white;
+    }
+
+    .dark-mode header {
+      background-color: var(--header-dark);
+      color: white;
+    }
+
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 30px;
+    }
+
+    .dessert {
+      background: var(--card-light);
+      border-radius: 12px;
+      padding: 15px;
+      width: 250px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .dark-mode .dessert {
+      background: var(--card-dark);
+    }
+
+    .dessert img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body class="light-mode">
+  <header>
+    <h1>🧁 甜点小屋</h1>
+    <button id="theme-toggle">🌙 切换暗色模式</button>
+  </header>
+
+  <main>
+    <div class="dessert">
+      <img src="https://via.placeholder.com/250x250?text=提拉米苏" alt="提拉米苏">
+      <h3>提拉米苏</h3>
+      <p>意大利经典甜点，咖啡与奶香的完美融合。</p>
+    </div>
+    <div class="dessert">
+      <img src="https://via.placeholder.com/250x250?text=草莓蛋糕" alt="草莓蛋糕">
+      <h3>草莓蛋糕</h3>
+      <p>松软蛋糕搭配新鲜草莓，少女心爆棚！</p>
+    </div>
+    <div class="dessert">
+      <img src="https://via.placeholder.com/250x250?text=焦糖布丁" alt="焦糖布丁">
+      <h3>焦糖布丁</h3>
+      <p>滑嫩布丁配上脆脆焦糖，一口满足。</p>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      const body = document.body;
+      if (body.classList.contains("light-mode")) {
+        body.classList.replace("light-mode", "dark-mode");
+        this.textContent = "☀️ 切换亮色模式";
+      } else {
+        body.classList.replace("dark-mode", "light-mode");
+        this.textContent = "🌙 切换暗色模式";
+      }
+    });
+  </script>
+</body>
+</html>
